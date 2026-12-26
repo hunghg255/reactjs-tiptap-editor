@@ -14,11 +14,16 @@ Install dependencies
 pnpm install
 ```
 
-Start the Demo server
+Start the library build in watch mode and leave it running.
 
 ```bash
-npm run build:lib:dev
-npm run playground
+pnpm build:lib:dev
+```
+
+After the first build finishes, open a second terminal in the project root and start the playground.
+
+```bash
+pnpm playground
 ```
 
 ### Packages Structure

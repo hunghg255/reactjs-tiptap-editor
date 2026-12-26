@@ -16,26 +16,26 @@ Working with an AI coding agent? [Install the editor skill](/skills) for package
 
 ## 1. Install the packages
 
-Start with an existing React application. The example below uses Tiptap 3; keep all `@tiptap/*` packages on a compatible version. This repository currently uses `^3.29.2`.
+Start with an existing React 18 or 19 application. Keep the Tiptap packages below on the same version. If your app already uses Tiptap, check the versions in your lockfile before adding the editor.
 
-Install the editor and the packages imported by the minimal example:
+Install the editor, the packages used in the example, and the `@tiptap/core` and `@tiptap/pm` peer dependencies of `@tiptap/react`:
 
 ::: code-group
 
 ```sh [npm]
-npm install reactjs-tiptap-editor @tiptap/react@^3.29.2 @tiptap/pm@^3.29.2 @tiptap/extension-document@^3.29.2 @tiptap/extension-paragraph@^3.29.2 @tiptap/extension-text@^3.29.2
+npm install reactjs-tiptap-editor @tiptap/core@^3.33.0 @tiptap/react@^3.33.0 @tiptap/pm@^3.33.0 @tiptap/extension-document@^3.33.0 @tiptap/extension-paragraph@^3.33.0 @tiptap/extension-text@^3.33.0
 ```
 
 ```sh [pnpm]
-pnpm add reactjs-tiptap-editor @tiptap/react@^3.29.2 @tiptap/pm@^3.29.2 @tiptap/extension-document@^3.29.2 @tiptap/extension-paragraph@^3.29.2 @tiptap/extension-text@^3.29.2
+pnpm add reactjs-tiptap-editor @tiptap/core@^3.33.0 @tiptap/react@^3.33.0 @tiptap/pm@^3.33.0 @tiptap/extension-document@^3.33.0 @tiptap/extension-paragraph@^3.33.0 @tiptap/extension-text@^3.33.0
 ```
 
 ```sh [bun]
-bun add reactjs-tiptap-editor @tiptap/react@^3.29.2 @tiptap/pm@^3.29.2 @tiptap/extension-document@^3.29.2 @tiptap/extension-paragraph@^3.29.2 @tiptap/extension-text@^3.29.2
+bun add reactjs-tiptap-editor @tiptap/core@^3.33.0 @tiptap/react@^3.33.0 @tiptap/pm@^3.33.0 @tiptap/extension-document@^3.33.0 @tiptap/extension-paragraph@^3.33.0 @tiptap/extension-text@^3.33.0
 ```
 
 ```sh [yarn]
-yarn add reactjs-tiptap-editor @tiptap/react@^3.29.2 @tiptap/pm@^3.29.2 @tiptap/extension-document@^3.29.2 @tiptap/extension-paragraph@^3.29.2 @tiptap/extension-text@^3.29.2
+yarn add reactjs-tiptap-editor @tiptap/core@^3.33.0 @tiptap/react@^3.33.0 @tiptap/pm@^3.33.0 @tiptap/extension-document@^3.33.0 @tiptap/extension-paragraph@^3.33.0 @tiptap/extension-text@^3.33.0
 ```
 
 :::

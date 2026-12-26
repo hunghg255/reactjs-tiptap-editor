@@ -40,6 +40,7 @@ function getRegex(s: string, disableRegex: boolean, caseSensitive: boolean): Reg
 }
 
 interface ProcessedSearches {
+  resultIndex: number;
   decorationsToReturn: DecorationSet;
   results: Range[];
 }
@@ -58,6 +59,7 @@ function processSearches(
 
   if (!searchTerm) {
     return {
+      resultIndex: 0,
       decorationsToReturn: DecorationSet.empty,
       results: [],
     };
@@ -99,9 +101,11 @@ function processSearches(
     }
   }
 
+  // Replacing the last match or editing the document can invalidate the active index.
+  const activeIndex = results[resultIndex] ? resultIndex : 0;
   for (const [i, r] of results.entries()) {
     const className =
-      i === resultIndex ? `${searchResultClass} ${searchResultClass}-current` : searchResultClass;
+      i === activeIndex ? `${searchResultClass} ${searchResultClass}-current` : searchResultClass;
     const decoration: Decoration = Decoration.inline(r.from, r.to, {
       class: className,
     });
@@ -110,6 +114,7 @@ function processSearches(
   }
 
   return {
+    resultIndex: activeIndex,
     decorationsToReturn: DecorationSet.create(doc, decorations),
     results,
   };
@@ -378,20 +383,27 @@ export const SearchAndReplace = Extension.create<SearchAndReplaceOptions, Search
 
             setLastSearchTerm(searchTerm);
             setLastCaseSensitive(caseSensitive);
-            setLastResultIndex(resultIndex);
 
             if (!searchTerm) {
+              editor.storage.searchAndReplace.resultIndex = 0;
+              setLastResultIndex(0);
               editor.storage.searchAndReplace.results = [];
               return DecorationSet.empty;
             }
 
-            const { decorationsToReturn, results } = processSearches(
+            const {
+              decorationsToReturn,
+              results,
+              resultIndex: activeIndex,
+            } = processSearches(
               doc,
               getRegex(searchTerm, disableRegex, caseSensitive),
               searchResultClass,
               resultIndex
             );
 
+            editor.storage.searchAndReplace.resultIndex = activeIndex;
+            setLastResultIndex(activeIndex);
             editor.storage.searchAndReplace.results = results;
 
             return decorationsToReturn;
