@@ -58,5 +58,5 @@ Open the toolbar dialog, enter a search term, and use the match navigation befor
 | `searchResultClass`        | `string`     | Search Result Class         | `'search-result'`         |
 | `searchResultCurrentClass` | `string`     | Search Result Current Class | `'search-result-current'` |
 | `caseSensitive`            | `boolean`    | Case Sensitive              | `false`                   |
-| `disableRegex`             | `boolean`    | Disable Regex               | `false`                   |
+| `disableRegex`             | `boolean`    | Treat search text literally | `true`                    |
 | `onChange`                 | `() => void` | On Change                   | `undefined`               |

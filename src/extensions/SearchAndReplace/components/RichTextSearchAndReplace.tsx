@@ -1,3 +1,4 @@
+import { useEditorState } from '@tiptap/react';
 import { useEffect, useState } from 'react';
 
 import {
@@ -38,19 +39,13 @@ export function RichTextSearchAndReplace() {
   const [searchTerm, setSearchTerm] = useState('');
   const [replaceTerm, setReplaceTerm] = useState('');
   const [caseSensitive, setCaseSensitive] = useState(false);
-  const [result, setResult] = useState('');
-
-  const updateResult = () => {
-    setResult(
-      `${editor?.storage?.searchAndReplace?.resultIndex + 1}/${editor?.storage?.searchAndReplace?.results.length}`
-    );
-  };
-
-  useEffect(() => {
-    if (editor) {
-      updateResult();
-    }
-  }, [editor]);
+  const result = useEditorState({
+    editor,
+    selector: ({ editor }) => {
+      const search = editor?.storage.searchAndReplace;
+      return search?.results.length ? `${search.resultIndex + 1}/${search.results.length}` : '0/0';
+    },
+  });
 
   const onAction = () => {
     if (disabled) return;
@@ -58,47 +53,30 @@ export function RichTextSearchAndReplace() {
     if (action) action();
   };
 
-  const updateSearchReplace = (clearIndex = false) => {
-    if (!editor) return;
-
-    if (clearIndex) editor?.commands?.resetIndex?.();
-
-    editor?.commands?.setSearchTerm?.(searchTerm);
-    editor?.commands?.setReplaceTerm?.(replaceTerm);
-    editor?.commands?.setCaseSensitive?.(caseSensitive);
-
-    updateResult();
-  };
-
   const goToSelection = () => {
     if (!editor) return;
 
     const { results, resultIndex } = editor.storage.searchAndReplace;
-    //@ts-expect-error
-    const position: Range = results[resultIndex];
+    const position = results[resultIndex];
 
     if (!position) return;
-    //@ts-expect-error
-    editor?.commands?.setTextSelection?.(position);
+    editor.commands.setTextSelection(position);
 
     const { node } = editor.view.domAtPos(editor.state.selection.anchor);
     if (node instanceof HTMLElement) node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-    updateResult();
   };
 
   useEffect(() => {
-    if (!searchTerm.trim()) clear();
-    if (searchTerm.trim()) updateSearchReplace(true);
-  }, [searchTerm]);
+    if (!editor?.storage.searchAndReplace) return;
+
+    editor.commands.resetIndex();
+    editor.commands.setSearchTerm(searchTerm);
+    editor.commands.setCaseSensitive(caseSensitive);
+  }, [editor, searchTerm, caseSensitive]);
 
   useEffect(() => {
-    if (replaceTerm.trim()) updateSearchReplace();
-  }, [replaceTerm]);
-
-  useEffect(() => {
-    updateSearchReplace(true);
-  }, [caseSensitive]);
+    editor?.commands.setReplaceTerm?.(replaceTerm);
+  }, [editor, replaceTerm]);
 
   const replace = () => {
     editor?.commands?.replace?.();
@@ -118,14 +96,10 @@ export function RichTextSearchAndReplace() {
   const clear = () => {
     setSearchTerm('');
     setReplaceTerm('');
-
-    editor?.commands?.resetIndex?.();
-    updateResult();
   };
 
   const replaceAll = () => {
     editor?.commands?.replaceAll?.();
-    setResult('0/0');
   };
 
   if (!buttonProps) {
@@ -156,7 +130,11 @@ export function RichTextSearchAndReplace() {
           <Input
             autoFocus
             className='richtext-w-full'
-            onChange={(e) => setSearchTerm(e.currentTarget.value)}
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+              if (value.trim()) setSearchTerm(value);
+              else clear();
+            }}
             placeholder='Text'
             required
             type='text'
@@ -192,13 +170,7 @@ export function RichTextSearchAndReplace() {
         </div>
 
         <div className='richtext-my-[10px] richtext-flex richtext-items-center richtext-gap-1'>
-          <Checkbox
-            checked={caseSensitive}
-            onCheckedChange={(v) => {
-              setCaseSensitive(v as boolean);
-              editor.commands.setCaseSensitive(v as boolean);
-            }}
-          />
+          <Checkbox checked={caseSensitive} onCheckedChange={(v) => setCaseSensitive(v === true)} />
 
           <Label>{t('editor.replace.caseSensitive')}</Label>
         </div>
