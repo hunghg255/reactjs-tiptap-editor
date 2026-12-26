@@ -45,7 +45,7 @@ export const SizeSetter: React.FC<IProps> = ({ width, maxWidth, height, onOk, ch
 
       <PopoverContent>
         <form className='richtext-flex richtext-flex-col richtext-gap-2' onSubmit={handleSubmit}>
-          <Label className='mb-[6px]'>Width</Label>
+          <Label className='mb-[6px]'>{t('editor.size.width')}</Label>
 
           <div className='richtext-flex richtext-w-full richtext-max-w-sm richtext-items-center richtext-gap-1.5'>
             <div className='richtext-relative richtext-w-full richtext-max-w-sm richtext-items-center'>
@@ -58,7 +58,7 @@ export const SizeSetter: React.FC<IProps> = ({ width, maxWidth, height, onOk, ch
             </div>
           </div>
 
-          <Label className='mb-[6px]'>Max Width</Label>
+          <Label className='mb-[6px]'>{t('editor.size.maxWidth')}</Label>
 
           <div className='richtext-flex richtext-w-full richtext-max-w-sm richtext-items-center richtext-gap-1.5'>
             <div className='richtext-relative richtext-w-full richtext-max-w-sm richtext-items-center'>
@@ -71,7 +71,7 @@ export const SizeSetter: React.FC<IProps> = ({ width, maxWidth, height, onOk, ch
             </div>
           </div>
 
-          <Label className='mb-[6px]'>Height</Label>
+          <Label className='mb-[6px]'>{t('editor.size.height')}</Label>
 
           <div className='richtext-flex richtext-w-full richtext-max-w-sm richtext-items-center richtext-gap-1.5'>
             <div className='richtext-relative richtext-w-full richtext-max-w-sm richtext-items-center'>

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/
 import { Drawer } from '@/extensions/Drawer/Drawer';
 import { useToggleActive } from '@/hooks/useActive';
 import { useButtonProps } from '@/hooks/useButtonProps';
+import { useLocale } from '@/locales';
 import { useEditorInstance } from '@/store/editor';
 import { dataURLtoFile } from '@/utils/file';
 import { shortId } from '@/utils/shortId';
@@ -14,6 +15,7 @@ import { shortId } from '@/utils/shortId';
 const loadCanvas = () => import('./DrawerCanvas');
 
 export function RichTextDrawer() {
+  const { t } = useLocale();
   const editor = useEditorInstance();
 
   const buttonProps = useButtonProps<
@@ -67,12 +69,12 @@ export function RichTextDrawer() {
             toggleVisible(true);
           }}
           icon='PencilRuler'
-          tooltip='Drawer'
+          tooltip={t('editor.drawer.dialog.title')}
         />
       </DialogTrigger>
 
       <DialogContent className='richtext-z-[99999] !richtext-max-w-[1300px]'>
-        <DialogTitle>Drawer</DialogTitle>
+        <DialogTitle>{t('editor.drawer.dialog.title')}</DialogTitle>
 
         {visible && <LazyContent load={loadCanvas} componentProps={{ onSave: setSvg }} />}
       </DialogContent>

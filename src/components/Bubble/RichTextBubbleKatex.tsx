@@ -79,13 +79,13 @@ function ModalEditKatex({
         <div style={{ height: '100%', border: '1px solid hsl(var(--border))' }}>
           <div className='richtext-flex richtext-gap-[10px] richtext-rounded-[10px] richtext-p-[10px]'>
             <div className='richtext-flex-1'>
-              <Label className='mb-[6px]'>Expression</Label>
+              <Label className='mb-[6px]'>{t('editor.formula.dialog.expression')}</Label>
 
               <Textarea
                 autoFocus
                 className='richtext-mb-[10px]'
                 onChange={(e) => setCurrentValue(e.currentTarget.value)}
-                placeholder='Text'
+                placeholder={t('editor.formula.dialog.expression.placeholder')}
                 required
                 rows={10}
                 value={currentValue}
@@ -94,11 +94,11 @@ function ModalEditKatex({
                 }}
               />
 
-              <Label className='mb-[6px]'>Macros</Label>
+              <Label className='mb-[6px]'>{t('editor.formula.dialog.macros')}</Label>
 
               <Textarea
                 onChange={(e) => setCurrentMacros(e.currentTarget.value)}
-                placeholder='Macros'
+                placeholder={t('editor.formula.dialog.macros.placeholder')}
                 rows={10}
                 value={currentMacros}
                 style={{
@@ -129,7 +129,7 @@ function ModalEditKatex({
 
         <DialogFooter>
           <Button onClick={submit} type='button'>
-            Save changes
+            {t('editor.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -138,6 +138,7 @@ function ModalEditKatex({
 }
 
 export function RichTextBubbleKatex() {
+  const { t } = useLocale();
   const editable = useEditableEditor();
   const editor = useEditorInstance();
 
@@ -162,12 +163,12 @@ export function RichTextBubbleKatex() {
     >
       <div className='richtext-flex richtext-items-center richtext-gap-2 richtext-rounded-md !richtext-border !richtext-border-solid !richtext-border-border richtext-bg-popover richtext-p-1 richtext-text-popover-foreground richtext-shadow-md richtext-outline-none'>
         <ModalEditKatex toggleVisible={toggleVisible} visible={visible}>
-          <ActionButton action={() => toggleVisible(!visible)} tooltip='Edit'>
+          <ActionButton action={() => toggleVisible(!visible)} tooltip={t('editor.edit')}>
             <Pencil size={16} />
           </ActionButton>
         </ModalEditKatex>
 
-        <ActionButton action={deleteMe} tooltip='Delete'>
+        <ActionButton action={deleteMe} tooltip={t('editor.delete')}>
           <Trash2 size={16} />
         </ActionButton>
       </div>

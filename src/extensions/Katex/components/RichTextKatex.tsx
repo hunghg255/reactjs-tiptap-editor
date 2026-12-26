@@ -83,13 +83,13 @@ export function RichTextKatex() {
         <div style={{ height: '100%', border: '1px solid hsl(var(--border))' }}>
           <div className='richtext-flex richtext-gap-[10px] richtext-rounded-[10px] richtext-p-[10px]'>
             <div className='richtext-flex-1'>
-              <Label className='mb-[6px]'>Expression</Label>
+              <Label className='mb-[6px]'>{t('editor.formula.dialog.expression')}</Label>
 
               <Textarea
                 autoFocus
                 className='richtext-mb-[10px]'
                 onChange={(e) => setCurrentValue(e.currentTarget.value)}
-                placeholder='Text'
+                placeholder={t('editor.formula.dialog.expression.placeholder')}
                 required
                 rows={10}
                 value={currentValue}
@@ -98,11 +98,11 @@ export function RichTextKatex() {
                 }}
               />
 
-              <Label className='mb-[6px]'>Macros</Label>
+              <Label className='mb-[6px]'>{t('editor.formula.dialog.macros')}</Label>
 
               <Textarea
                 className='richtext-flex-1'
-                placeholder='Macros'
+                placeholder={t('editor.formula.dialog.macros.placeholder')}
                 rows={10}
                 value={currentMacros}
                 onChange={(e) => {
@@ -136,7 +136,7 @@ export function RichTextKatex() {
 
         <DialogFooter>
           <Button onClick={submit} type='button'>
-            Save changes
+            {t('editor.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

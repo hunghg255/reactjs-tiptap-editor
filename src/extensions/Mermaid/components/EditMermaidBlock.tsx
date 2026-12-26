@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
+import { useLocale } from '@/locales';
 import { dataURLtoFile } from '@/utils/file';
 import { shortId } from '@/utils/shortId';
 
@@ -25,6 +26,7 @@ interface IProps {
 const defaultCode = 'graph TB\na-->b';
 
 export const EditMermaidBlock: React.FC<IProps> = ({ editor, attrs, extension }) => {
+  const { t } = useLocale();
   const { alt, align } = attrs;
   const [mermaidCode, setMermaidCode] = useState(decodeURIComponent(alt ?? defaultCode));
   const [svgCode, setSvgCode] = useState('');
@@ -115,11 +117,15 @@ export const EditMermaidBlock: React.FC<IProps> = ({ editor, attrs, extension })
   return (
     <Dialog onOpenChange={toggleVisible} open={visible}>
       <DialogTrigger asChild>
-        <ActionButton action={() => toggleVisible(true)} icon='Pencil' tooltip='Edit Mermaid' />
+        <ActionButton
+          action={() => toggleVisible(true)}
+          icon='Pencil'
+          tooltip={t('editor.mermaid.edit.title')}
+        />
       </DialogTrigger>
 
       <DialogContent className='richtext-z-[99999] !richtext-max-w-[1300px]'>
-        <DialogTitle>Edit Mermaid</DialogTitle>
+        <DialogTitle>{t('editor.mermaid.edit.title')}</DialogTitle>
 
         <div ref={loadMermaid} style={{ height: '100%', border: '1px solid hsl(var(--border))' }}>
           <div className='richtext-flex richtext-gap-[10px] richtext-rounded-[10px] richtext-p-[10px]'>
@@ -128,7 +134,7 @@ export const EditMermaidBlock: React.FC<IProps> = ({ editor, attrs, extension })
               className='richtext-flex-1'
               defaultValue={defaultCode}
               onChange={(e) => setMermaidCode(e.currentTarget.value)}
-              placeholder='Text'
+              placeholder={t('editor.formula.dialog.expression.placeholder')}
               required
               rows={10}
               value={mermaidCode}
@@ -152,7 +158,7 @@ export const EditMermaidBlock: React.FC<IProps> = ({ editor, attrs, extension })
 
         <DialogFooter>
           <Button onClick={setMermaid} type='button'>
-            Save changes
+            {t('editor.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

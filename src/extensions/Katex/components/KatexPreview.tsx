@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import { useLocale } from '@/locales';
 import { safeJSONParse } from '@/utils/json';
 
 import { loadKatex } from '../katex-loader';
@@ -15,6 +16,7 @@ export function KatexPreview({
   macros?: string;
   loader?: KatexLoader;
 }) {
+  const { t } = useLocale();
   const [renderer, setRenderer] = useState<KatexRenderer | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -51,7 +53,7 @@ export function KatexPreview({
       <span contentEditable={false} role='alert'>
         {text}{' '}
         <button type='button' onClick={() => setAttempt((value) => value + 1)}>
-          Retry formula
+          {t('editor.formula.retry')}
         </button>
       </span>
     );

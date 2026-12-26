@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { DialogFooter } from '@/components/ui/dialog';
+import { useLocale } from '@/locales';
 
 import ControlDrawer from './ControlDrawer/ControlDrawer';
 
@@ -15,6 +16,7 @@ export interface DrawerCanvasProps {
 }
 
 export default function DrawerCanvas({ initialSvg, onSave }: DrawerCanvasProps) {
+  const { t } = useLocale();
   const host = useRef<HTMLDivElement>(null);
   const refEditor = useRef<Editor4 | null>(null);
   const refWidget = useRef<ReturnType<typeof makeDropdownToolbar> | null>(null);
@@ -197,7 +199,7 @@ export default function DrawerCanvas({ initialSvg, onSave }: DrawerCanvasProps) 
       {error && <p role='alert'>{error}</p>}
       <DialogFooter>
         <Button disabled={!ready || saving} onClick={() => void save()} type='button'>
-          {saving ? 'Saving…' : 'Save changes'}
+          {saving ? t('editor.saving') : t('editor.saveChanges')}
         </Button>
       </DialogFooter>
     </>

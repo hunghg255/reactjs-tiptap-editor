@@ -13,6 +13,7 @@ import {
 import { useToggleActive } from '@/hooks/useActive';
 import { useButtonProps } from '@/hooks/useButtonProps';
 import { useExtension } from '@/hooks/useExtension';
+import { useLocale } from '@/locales';
 import { useEditorInstance } from '@/store/editor';
 import { EVENTS } from '@/utils/customEvents/events.constant';
 
@@ -26,6 +27,7 @@ import type {
 } from '@excalidraw/excalidraw/types';
 
 export function RichTextExcalidraw() {
+  const { t } = useLocale();
   const editor = useEditorInstance();
 
   const buttonProps = useButtonProps(ExcalidrawExtension.name);
@@ -128,12 +130,12 @@ export function RichTextExcalidraw() {
       </DialogTrigger>
 
       <DialogContent className='richtext-z-[99999] !richtext-max-w-[1300px]'>
-        <DialogTitle>Excalidraw</DialogTitle>
+        <DialogTitle>{t('editor.excalidraw.dialog.title')}</DialogTitle>
 
         <div style={{ height: '100%', borderWidth: 1 }}>
-          {loading && <p>Loading...</p>}
+          {loading && <p>{t('editor.loading')}</p>}
 
-          {error && <p>{(error instanceof Error && error.message) || 'Error'}</p>}
+          {error && <p>{(error instanceof Error && error.message) || t('editor.error')}</p>}
 
           <div ref={renderEditor} style={{ width: '100%', height: 600 }}>
             {!loading && !error && Excalidraw ? (
@@ -150,7 +152,7 @@ export function RichTextExcalidraw() {
 
         <DialogFooter>
           <Button disabled={!Excalidraw} onClick={save} type='button'>
-            Save changes
+            {t('editor.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

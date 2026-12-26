@@ -6,12 +6,14 @@ import { Button, Input } from '@/components/ui';
 import { Iframe } from '@/extensions/Iframe/Iframe';
 import { getServiceSrc } from '@/extensions/Iframe/utils';
 import { cn } from '@/lib/utils';
+import { useLocale } from '@/locales';
 import { useEditableEditor } from '@/store/store';
 
 import styles from './index.module.scss';
 import type { NodeViewProps } from '@tiptap/react';
 
 function IframeNodeView({ editor, node, updateAttributes }: NodeViewProps) {
+  const { t } = useLocale();
   const isEditable = useEditableEditor();
 
   const { src, width, height } = node.attrs;
@@ -50,13 +52,13 @@ function IframeNodeView({ editor, node, updateAttributes }: NodeViewProps) {
             autoFocus
             className='richtext-flex-1'
             onInput={(e) => setOriginalLink(e.currentTarget.value)}
-            placeholder='Enter link'
+            placeholder={t('editor.iframe.dialog.placeholder')}
             type='url'
             value={originalLink}
           />
 
           <Button className='richtext-w-[60px]' onClick={handleConfirm}>
-            OK
+            {t('editor.ok')}
           </Button>
         </div>
       )}
