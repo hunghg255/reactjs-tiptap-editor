@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Mermaid } from '@/extensions/Mermaid/Mermaid';
 import { useToggleActive } from '@/hooks/useActive';
 import { useButtonProps } from '@/hooks/useButtonProps';
+import { useLocale } from '@/locales';
 import { useEditorInstance } from '@/store/editor';
 import { dataURLtoFile } from '@/utils/file';
 import { shortId } from '@/utils/shortId';
@@ -21,6 +22,7 @@ import { shortId } from '@/utils/shortId';
 const defaultCode = 'graph TB\na-->b';
 
 export function RichTextMermaid() {
+  const { t } = useLocale();
   const editor = useEditorInstance();
 
   const buttonProps = useButtonProps<
@@ -123,7 +125,7 @@ export function RichTextMermaid() {
         <ActionButton
           disabled={editorDisabled}
           icon='Mermaid'
-          tooltip='Mermaid'
+          tooltip={t('editor.mermaid.tooltip')}
           tooltipOptions={tooltipOptions}
           action={() => {
             if (editorDisabled) {
@@ -135,11 +137,11 @@ export function RichTextMermaid() {
       </DialogTrigger>
 
       <DialogContent className='richtext-z-[99999] !richtext-max-w-[1300px]'>
-        <DialogTitle>Mermaid</DialogTitle>
+        <DialogTitle>{t('editor.mermaid.tooltip')}</DialogTitle>
 
         <div ref={loadMermaid} style={{ height: '100%', border: '1px solid hsl(var(--border))' }}>
           {loading ? (
-            <p>Loading...</p>
+            <p>{t('editor.loading')}</p>
           ) : (
             <>
               <div className='richtext-flex richtext-gap-[10px] richtext-rounded-[10px] richtext-p-[10px]'>
@@ -147,7 +149,7 @@ export function RichTextMermaid() {
                   autoFocus
                   className='richtext-flex-1'
                   onChange={(e) => setMermaidCode(e.currentTarget.value)}
-                  placeholder='Text'
+                  placeholder={t('editor.formula.dialog.expression.placeholder')}
                   required
                   rows={10}
                   value={mermaidCode}
@@ -174,7 +176,7 @@ export function RichTextMermaid() {
 
         <DialogFooter>
           <Button disabled={!mermaidInstance} onClick={setMermaid} type='button'>
-            Save changes
+            {t('editor.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

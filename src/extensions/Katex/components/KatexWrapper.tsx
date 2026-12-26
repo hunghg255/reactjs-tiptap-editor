@@ -1,5 +1,7 @@
 import { NodeViewWrapper } from '@tiptap/react';
 
+import { useLocale } from '@/locales';
+
 import { KatexPreview } from './KatexPreview';
 
 import type { NodeViewProps } from '@tiptap/react';
@@ -14,6 +16,7 @@ function decode(value: unknown) {
 }
 
 export function KatexNodeView({ node, extension }: NodeViewProps) {
+  const { t } = useLocale();
   const text = decode(node.attrs.text);
   const macros = decode(node.attrs.macros);
   return (
@@ -21,7 +24,7 @@ export function KatexNodeView({ node, extension }: NodeViewProps) {
       {text.trim() ? (
         <KatexPreview text={text} macros={macros} loader={extension.options.loadKatex} />
       ) : (
-        <span contentEditable={false}>Not enter a formula</span>
+        <span contentEditable={false}>{t('editor.formula.empty')}</span>
       )}
     </NodeViewWrapper>
   );

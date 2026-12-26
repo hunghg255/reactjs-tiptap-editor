@@ -106,33 +106,37 @@ export function RichTextBubbleIframe() {
         shouldShow={shouldShow}
       >
         <div className='richtext-flex richtext-items-center richtext-gap-2 richtext-rounded-md !richtext-border !richtext-border-solid !richtext-border-border richtext-bg-popover richtext-p-1 richtext-text-popover-foreground richtext-shadow-md richtext-outline-none'>
-          <ActionButton action={visitLink} icon='Eye' tooltip='Visit Link' />
+          <ActionButton
+            action={visitLink}
+            icon='Eye'
+            tooltip={t('editor.iframe.tooltip.visit')}
+          />
 
           <Dialog onOpenChange={toggleVisible} open={visible}>
             <DialogTrigger asChild>
-              <ActionButton icon='Pencil' tooltip='Open Edit Link' />
+              <ActionButton icon='Pencil' tooltip={t('editor.iframe.tooltip.edit')} />
             </DialogTrigger>
 
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Edit Link Iframe</DialogTitle>
+                <DialogTitle>{t('editor.iframe.dialog.title')}</DialogTitle>
               </DialogHeader>
 
               <Input
                 autoFocus
                 onInput={(e) => setFormUrl(e.currentTarget.value)}
-                placeholder='Enter link'
+                placeholder={t('editor.iframe.dialog.placeholder')}
                 type='url'
                 value={formUrl}
               />
 
               <DialogFooter>
                 <Button onClick={handleCancel} type='button'>
-                  Cancel
+                  {t('editor.link.dialog.button.cancel')}
                 </Button>
 
                 <Button onClick={handleOk} type='button'>
-                  OK
+                  {t('editor.ok')}
                 </Button>
               </DialogFooter>
             </DialogContent>
