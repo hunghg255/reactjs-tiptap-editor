@@ -31,7 +31,10 @@ const RENDERERS: Record<string, RenderMarkdown> = {
   attachment: (node) => {
     const url = String(node.attrs?.url ?? '');
     const name = String(node.attrs?.fileName ?? url);
-    return url ? `[${name}](${url})` : '';
+    if (!url) return '';
+    // Angle brackets keep spaces and unbalanced parentheses inside the destination.
+    const destination = /[\s()]/.test(url) ? `<${url}>` : url;
+    return `[${name}](${destination})`;
   },
   twitter: (node) => {
     const src = String(node.attrs?.src ?? '');
