@@ -87,7 +87,7 @@ export const EmbedServiceLink: Record<
     example: 'https://www.figma.com/file/aS9uSgPXoNpaPkzbjNcK8v/Demo?node-id=0%3A1',
     src: 'https://www.figma.com/file/aS9uSgPXoNpaPkzbjNcK8v/Demo?node-id=0%3A1',
     srcPrefix: 'https://www.figma.com/embed?embed_host=share&url',
-    linkRule: [String.raw`https:\/\/www.figma.com\/file\/\w+`],
+    linkRule: [/^https:\/\/(?:www\.)?figma\.com\/(?:file|design)\/[\w-]+(?:[/?#][^\s]*)?$/i],
   },
   canva: {
     example: 'https://www.canva.cn/design/DAD61-t29UI/view',

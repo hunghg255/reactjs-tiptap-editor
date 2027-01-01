@@ -72,3 +72,12 @@ test('plain urls are trimmed and otherwise unchanged', () => {
   assert.equal(srcOf(`  ${MAPS_EMBED}  `), MAPS_EMBED);
   assert.equal(srcOf('https://example.com/page'), 'https://example.com/page');
 });
+
+test('Figma embeds preserve the selected frame and other URL parameters', () => {
+  for (const path of ['file', 'design']) {
+    const url = `https://www.figma.com/${path}/abc123/Demo?node-id=0%3A1&mode=design`;
+    const embed = new URL(srcOf(url));
+    assert.equal(embed.pathname, '/embed');
+    assert.equal(embed.searchParams.get('url'), url);
+  }
+});
