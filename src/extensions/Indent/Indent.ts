@@ -76,6 +76,13 @@ export const Indent = /* @__PURE__ */ Extension.create<IndentOptions>({
               if (!attributes.indent) {
                 return {};
               }
+              // The bundled stylesheet only covers the default indent levels.
+              if (attributes.indent > IndentProps.max) {
+                return {
+                  'data-indent': attributes.indent,
+                  style: `text-indent: ${attributes.indent * 2}em`,
+                };
+              }
               return { 'data-indent': attributes.indent };
             },
           },
