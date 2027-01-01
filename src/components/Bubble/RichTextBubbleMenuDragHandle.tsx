@@ -18,6 +18,7 @@ import {
 import { Clear } from '@/extensions/Clear';
 import { Indent } from '@/extensions/Indent';
 import { TextAlign } from '@/extensions/TextAlign';
+import { useExtension } from '@/hooks/useExtension';
 import { useLocale } from '@/locales';
 import { useEditorInstance } from '@/store/editor';
 import { useEditableEditor } from '@/store/store';
@@ -39,9 +40,7 @@ export function RichTextBubbleMenuDragHandle() {
   const hasTextAlignExtension = editor?.extensionManager?.extensions?.some(
     (ext) => ext?.name === TextAlign.name
   );
-  const hasIndentExtension = editor?.extensionManager?.extensions?.some(
-    (ext) => ext?.name === Indent.name
-  );
+  const indentOptions = useExtension(Indent.name)?.options;
   const hasClearExtension = editor?.extensionManager?.extensions?.some(
     (ext) => ext?.name === Clear.name
   );
@@ -72,12 +71,22 @@ export function RichTextBubbleMenuDragHandle() {
     editor.commands.setTextAlign(alignments);
   }
   function increaseIndent() {
-    const indentTr = setNodeIndentMarkup(editor.state.tr, currentNodePos, 1);
+    const indentTr = setNodeIndentMarkup(
+      editor.state.tr,
+      currentNodePos,
+      IndentProps.more,
+      indentOptions
+    );
     indentTr.setMeta('hideDragHandle', true);
     if (editor.view.dispatch) editor.view.dispatch(indentTr);
   }
   function decreaseIndent() {
-    const tr = setNodeIndentMarkup(editor.state.tr, currentNodePos, -1);
+    const tr = setNodeIndentMarkup(
+      editor.state.tr,
+      currentNodePos,
+      IndentProps.less,
+      indentOptions
+    );
     if (editor.view.dispatch) editor.view.dispatch(tr);
   }
 
@@ -226,7 +235,7 @@ export function RichTextBubbleMenuDragHandle() {
               <span>{t('editor.copy')}</span>
             </DropdownMenuItem>
 
-            {hasTextAlignExtension || hasIndentExtension ? <DropdownMenuSeparator /> : null}
+            {hasTextAlignExtension || indentOptions ? <DropdownMenuSeparator /> : null}
 
             {hasTextAlignExtension ? (
               <DropdownMenuSub>
@@ -269,7 +278,7 @@ export function RichTextBubbleMenuDragHandle() {
               </DropdownMenuSub>
             ) : null}
 
-            {hasIndentExtension ? (
+            {indentOptions ? (
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger className='richtext-flex richtext-gap-3'>
                   <IconComponent name='IndentIncrease' />
@@ -281,7 +290,7 @@ export function RichTextBubbleMenuDragHandle() {
                   <DropdownMenuSubContent>
                     <DropdownMenuItem
                       className='richtext-flex richtext-gap-3'
-                      disabled={currentNode?.attrs?.indent >= IndentProps.max}
+                      disabled={currentNode?.attrs?.indent >= indentOptions.maxIndent}
                       onClick={increaseIndent}
                     >
                       <IconComponent name='IndentIncrease' />
@@ -291,7 +300,7 @@ export function RichTextBubbleMenuDragHandle() {
 
                     <DropdownMenuItem
                       className='richtext-flex richtext-gap-3'
-                      disabled={currentNode?.attrs?.indent <= IndentProps.min}
+                      disabled={currentNode?.attrs?.indent <= indentOptions.minIndent}
                       onClick={decreaseIndent}
                     >
                       <IconComponent name='IndentDecrease' />

@@ -1,6 +1,7 @@
 import { isList } from '@tiptap/core';
 import { AllSelection, TextSelection } from '@tiptap/pm/state';
 
+import type { IndentOptions } from '@/extensions/Indent';
 import type { Command, Editor } from '@tiptap/core';
 import type { Transaction } from '@tiptap/pm/state';
 
@@ -24,7 +25,7 @@ export function clamp(val: number, min: number, max: number): number {
 function updateIndentLevel(
   tr: Transaction,
   delta: number,
-  types: string[],
+  options: IndentOptions,
   editor: Editor
 ): Transaction {
   const { doc, selection } = tr;
@@ -42,8 +43,8 @@ function updateIndentLevel(
   doc.nodesBetween(from, to, (node, pos) => {
     const nodeType = node.type;
 
-    if (types.includes(nodeType.name)) {
-      tr = setNodeIndentMarkup(tr, pos, delta);
+    if (options.types.includes(nodeType.name)) {
+      tr = setNodeIndentMarkup(tr, pos, delta, options);
       return false;
     } else if (isList(node.type.name, editor.extensionManager.extensions)) {
       return false;
@@ -54,7 +55,12 @@ function updateIndentLevel(
   return tr;
 }
 
-export function setNodeIndentMarkup(tr: Transaction, pos: number, delta: number): Transaction {
+export function setNodeIndentMarkup(
+  tr: Transaction,
+  pos: number,
+  delta: number,
+  { minIndent, maxIndent }: Pick<IndentOptions, 'minIndent' | 'maxIndent'>
+): Transaction {
   if (!tr.doc) {
     return tr;
   }
@@ -63,9 +69,6 @@ export function setNodeIndentMarkup(tr: Transaction, pos: number, delta: number)
   if (!node) {
     return tr;
   }
-
-  const minIndent = IndentProps.min;
-  const maxIndent = IndentProps.max;
 
   const indent = clamp((node.attrs.indent || 0) + delta, minIndent, maxIndent);
 
@@ -81,12 +84,12 @@ export function setNodeIndentMarkup(tr: Transaction, pos: number, delta: number)
   return tr.setNodeMarkup(pos, node.type, nodeAttrs, node.marks);
 }
 
-export function createIndentCommand({ delta, types }: { delta: number; types: string[] }): Command {
+export function createIndentCommand(delta: number, options: IndentOptions): Command {
   return ({ state, dispatch, editor }) => {
     const { selection } = state;
     let { tr } = state;
     tr = tr.setSelection(selection);
-    tr = updateIndentLevel(tr, delta, types, editor);
+    tr = updateIndentLevel(tr, delta, options, editor);
 
     if (tr.docChanged) {
       if (dispatch) dispatch(tr);

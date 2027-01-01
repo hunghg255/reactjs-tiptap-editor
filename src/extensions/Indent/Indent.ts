@@ -86,16 +86,8 @@ export const Indent = /* @__PURE__ */ Extension.create<IndentOptions>({
 
   addCommands() {
     return {
-      indent: () =>
-        createIndentCommand({
-          delta: IndentProps.more,
-          types: this.options.types,
-        }),
-      outdent: () =>
-        createIndentCommand({
-          delta: IndentProps.less,
-          types: this.options.types,
-        }),
+      indent: () => createIndentCommand(IndentProps.more, this.options),
+      outdent: () => createIndentCommand(IndentProps.less, this.options),
     };
   },
 
