@@ -27,7 +27,8 @@ function isAcceptedMime(file: File, acceptMimes: string[]): boolean {
 
   const guessedMime = fileType || mimeByExt[ext];
 
-  return acceptMimes.some((accept) => {
+  return acceptMimes.some((rule) => {
+    const accept = rule.trim().toLowerCase();
     // File extension matching
     if (accept.startsWith('.')) {
       return fileName.endsWith(accept);
